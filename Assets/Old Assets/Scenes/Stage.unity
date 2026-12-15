@@ -44898,6 +44898,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Screwdriver
       objectReference: {fileID: 0}
+    - target: {fileID: 4203577134861067036, guid: ca66096ae9c9e8d48a16b7b0cc9f618c, type: 3}
+      propertyPath: m_Size.x
+      value: 0.000625
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203577134861067036, guid: ca66096ae9c9e8d48a16b7b0cc9f618c, type: 3}
+      propertyPath: m_Size.y
+      value: 0.000625
+      objectReference: {fileID: 0}
+    - target: {fileID: 4203577134861067036, guid: ca66096ae9c9e8d48a16b7b0cc9f618c, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5930131098678562311, guid: ca66096ae9c9e8d48a16b7b0cc9f618c, type: 3}
       propertyPath: m_Color.b
       value: 0.26415092

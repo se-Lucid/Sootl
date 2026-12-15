@@ -22,7 +22,8 @@ public class INT_repair : MonoBehaviour, Interactable
     {
         if (obj == null)
         {
-            Debug.Log("You need an item to use this!");
+            Debug.Log("OUT OF BATTERY!");
+            //Make this show on the bottom of screen eventually
         }
         else if (obj.GetComponent<INT_Battery>())
         {
@@ -44,7 +45,7 @@ public class INT_repair : MonoBehaviour, Interactable
             obj.SetActive(false);
             batteryAmt++; 
             SoundFX_Manager.Instance.Play(SoundFX_Manager.SoundType.Flashlight_Click); //Temp Sound
-            if (batteryAmt > 1)
+            if (batteryAmt != 0)
             {
                 flashlight.SetActive(true);
                 gameObject.SetActive(false);
@@ -52,7 +53,7 @@ public class INT_repair : MonoBehaviour, Interactable
         }
         else
         {
-            Debug.Log("You need a different item to use this!");
+            Debug.Log("Search for batteries!");
         }
     }
 }

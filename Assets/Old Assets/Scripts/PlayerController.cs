@@ -16,7 +16,7 @@ public class PlayerController : MonoBehaviour //, IInteractable
     public float gravity = 20.0f;
     public float mouseSensitivity = 2.0f;
     public float lookXLimit = 90.0f;
-    private float grabDistance = 1f;
+    private float grabDistance = 3f;
 
 
     public Camera playerCamera;
@@ -115,8 +115,8 @@ public class PlayerController : MonoBehaviour //, IInteractable
         if (Input.GetKeyDown(KeyCode.Mouse0) || Input.GetKeyDown(KeyCode.Mouse1))
         {
             Ray r = new Ray(playerCamera.transform.position, playerCamera.transform.forward); //send out raycast
-            Debug.DrawRay(playerCamera.transform.position, playerCamera.transform.forward * grabDistance, UnityEngine.Color.white, 2f);
-            if (Physics.Raycast(r, out RaycastHit hit, grabDistance))
+            Debug.DrawRay(playerCamera.transform.position, playerCamera.transform.forward, UnityEngine.Color.white, 2f);
+            if (Physics.SphereCast(playerCamera.transform.position, 0.0625f, playerCamera.transform.forward, out RaycastHit hit, grabDistance))
             {
 
                 if (hit.collider.gameObject.transform.CompareTag("Stationary") || hit.collider.gameObject.transform.CompareTag("Pickup"))
@@ -177,15 +177,19 @@ public class PlayerController : MonoBehaviour //, IInteractable
     public void Interact(GameObject hand, GameObject obj)
     {
         //picks what hand were using and finds the item associated with said hand
-        GameObject holding = heldItem1;
+        GameObject holding = null;
         if (hand == hand2)
         {
             holding = heldItem2;
         }
+        else
+        {
+            holding = heldItem1;
+        }
 
         if (obj.CompareTag("Stationary"))
         {
-            if(holding == null)
+            if (holding == null)
             {
                 obj.GetComponent<Interactable>().Use();
             }
@@ -205,7 +209,7 @@ public class PlayerController : MonoBehaviour //, IInteractable
             obj.GetComponent<Interactable>().PickUp();
 
             //Set obj to heldItem
-            if(hand == hand1)
+            if (hand == hand1)
             {
                 heldItem1 = obj;
             }
